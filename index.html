@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Special Valentine ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap');
+
+        :root {
+            --accent-pink: #ff4d6d;
+            --soft-pink: #ffccd5;
+            --deep-red: #c9184a;
+            --bg-pink: #fff0f3;
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            background: var(--bg-pink);
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* --- FIXED TOP HEADING --- */
+        .top-header {
+            position: fixed;
+            top: 20px;
+            width: 100%;
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+            color: var(--accent-pink);
+            font-size: 1.5rem;
+            z-index: 100;
+            text-shadow: 2px 2px 4px rgba(255, 204, 213, 0.5);
+        }
+
+        /* --- FLOATING HEARTS BACKGROUND --- */
+        #heart-bg-container {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .floating-heart {
+            position: absolute;
+            bottom: -50px;
+            color: var(--accent-pink);
+            opacity: 0.8;
+            animation: moveUp 4s linear infinite;
+        }
+
+        @keyframes moveUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Page System */
+        .page {
+            display: none; height: 100vh; width: 100vw;
+            flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; position: absolute; top: 0; left: 0;
+            z-index: 10;
+        }
+        .active-page { display: flex !important; animation: fadeIn 0.8s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Loader */
+        .loader-bar { width: 220px; height: 8px; background: #eee; border-radius: 10px; overflow: hidden; margin-top: 20px; }
+        .fill { width: 0%; height: 100%; background: var(--accent-pink); transition: 0.2s; }
+
+        /* Envelope */
+        .envelope {
+            position: relative; width: 280px; height: 180px;
+            background: #ffb3c1; border-radius: 0 0 10px 10px;
+            cursor: pointer; box-shadow: 0 15px 35px rgba(0,0,0,0.1); transition: 0.5s;
+        }
+        .envelope::before {
+            content: ""; position: absolute; top: 0; left: 0; z-index: 4;
+            border-left: 140px solid transparent; border-right: 140px solid transparent;
+            border-top: 100px solid #ff8fa3; transition: 0.5s; transform-origin: top;
+        }
+        .envelope.open::before { transform: rotateX(180deg); z-index: 1; }
+        .cat-head {
+            position: absolute; top: -30px; left: 50%; transform: translateX(-50%);
+            font-size: 50px; z-index: 5; transition: 0.6s; opacity: 0;
+        }
+        .envelope.open .cat-head { opacity: 1; transform: translateX(-50%) translateY(-40px); }
+
+        /* Game */
+        .memory-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 300px; margin-top: 20px; }
+        .m-card {
+            width: 65px; height: 65px; background: var(--accent-pink); border-radius: 12px;
+            display: flex; justify-content: center; align-items: center; font-size: 1.8rem; color: transparent; cursor: pointer;
+        }
+        .m-card.flipped { background: #fff; color: initial; transform: rotateY(180deg); border: 2px solid var(--soft-pink); }
+        
+        .win-message { background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border: 3px solid var(--soft-pink); }
+
+        /* FINAL SCROLLING PAGE */
+        #page5 { overflow-y: auto; display: none; height: 100vh; padding-top: 80px; z-index: 20; background: var(--bg-pink); }
+        .feed-container { width: 90%; max-width: 400px; margin: 0 auto 100px; }
+        .feed-card {
+            background: white; border-radius: 25px; margin-bottom: 30px; padding: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05); border: 1px solid var(--soft-pink);
+            animation: slideUp 0.8s ease;
+        }
+        @keyframes slideUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .feed-img { width: 100%; border-radius: 15px; margin-bottom: 15px; background: var(--soft-pink); display: flex; align-items: center; justify-content: center; font-size: 40px; min-height: 200px; }
+        .feed-text { font-style: italic; color: #555; line-height: 1.6; }
+
+        .next-btn {
+            background: var(--accent-pink); color: white; border: none; padding: 12px 40px;
+            border-radius: 50px; font-weight: bold; cursor: pointer; margin-top: 20px; font-size: 1rem; position: relative; z-index: 30;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-header">A Special Valentine's Gift ✨</div>
+
+    <div id="heart-bg-container"></div>
+
+    <div id="page1" class="page active-page">
+        <div style="font-family: 'Dancing Script', cursive; color: var(--accent-pink); font-size: 2.2rem; margin-top: 30px;">Preparing Love...</div>
+        <div class="loader-bar"><div class="fill" id="fill"></div></div>
+    </div>
+
+    <div id="page2" class="page">
+        <h1 style="font-family: 'Dancing Script', cursive; color: var(--deep-red);">A Valentine Note 💌</h1>
+        <div class="envelope" id="env" onclick="handleEnvelope()">
+            <div class="cat-head">🐱</div>
+        </div>
+        <p style="color: #888; margin-top: 30px;">Tap to open my heart...</p>
+    </div>
+
+    <div id="page3" class="page">
+        <div style="background: white; padding: 30px; border-radius: 20px; width: 80%; border-left: 8px solid var(--accent-pink);">
+            <p style="font-family: 'Dancing Script', cursive; font-size: 1.3rem; text-align: left;">
+                "I don't need a thousand reasons to feel lucky. I just need you. 
+                Thank you for being my peace in this chaotic world. You are my favorite person, today and always."
+            </p>
+        </div>
+        <button class="next-btn" onclick="nextPage(4)">Play a Game 🧩</button>
+    </div>
+
+    <div id="page4" class="page">
+        <div id="game-ui">
+            <h2 style="font-family: 'Dancing Script', cursive; color: var(--deep-red);">Valentine Memory Match</h2>
+            <div class="memory-grid" id="grid"></div>
+        </div>
+
+        <div id="win-ui" style="display: none;">
+            <div class="win-message">
+                <div style="font-size: 50px;">🎉</div>
+                <h2 style="color: var(--accent-pink); font-family: 'Dancing Script', cursive; font-size: 2.5rem; margin: 10px 0;">You Won!</h2>
+                <p style="color: #666;">Ready for the final surprise?</p>
+                <button class="next-btn" onclick="nextPage(5)" style="background: #ff4d6d; box-shadow: 0 5px 15px rgba(255,77,109,0.4);">Next ✨</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="page5">
+        <div class="feed-container">
+            <h2 style="font-family: 'Dancing Script', cursive; color: var(--deep-red); text-align: center; font-size: 2rem;">Why You Matter... ❤️</h2>
+            
+            <div class="feed-card">
+                <div class="feed-img">✨</div>
+                <p class="feed-text"><b>"Your Kind Soul"</b><br>The way you look at the world with so much kindness makes me fall for you every single day. You are pure magic.</p>
+            </div>
+
+            <div class="feed-card">
+                <div class="feed-img">☁️</div>
+                <p class="feed-text"><b>"My Safe Place"</b><br>In your arms, the world feels quiet. Thank you for being the home I always wanted to come back to.</p>
+            </div>
+
+            <div class="feed-card">
+                <div class="feed-img">🔐</div>
+                <p class="feed-text"><b>"The Best Part of Me"</b><br>If I could give you one thing in life, I would give you the ability to see yourself through my eyes. Only then would you realize how special you are.</p>
+            </div>
+
+            <div class="feed-card" style="background: var(--soft-pink); border: none;">
+                <h3 style="font-family: 'Dancing Script', cursive; color: var(--deep-red); margin: 0;">Forever Yours</h3>
+                <p style="font-size: 0.9rem; color: var(--deep-red);">Happy Valentine's Day, My Love!</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function nextPage(n) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active-page'));
+            document.getElementById('page5').style.display = 'none';
+            
+            const target = document.getElementById('page' + n);
+            if(n === 5) {
+                target.style.display = 'block';
+                target.scrollTo(0,0);
+            } else {
+                target.classList.add('active-page');
+            }
+        }
+
+        // Loader
+        let progress = 0;
+        const load = setInterval(() => {
+            progress += 10;
+            document.getElementById('fill').style.width = progress + '%';
+            if(progress >= 100) { clearInterval(load); setTimeout(() => nextPage(2), 500); }
+        }, 200);
+
+        // Envelope
+        function handleEnvelope() {
+            document.getElementById('env').classList.add('open');
+            setTimeout(() => nextPage(3), 1500);
+        }
+
+        // Game Logic
+        const icons = ['💖', '💖', '🌹', '🌹', '🧸', '🧸', '🍭', '🍭'];
+        let shuffled = icons.sort(() => Math.random() - 0.5);
+        let flipped = [];
+
+        shuffled.forEach(icon => {
+            const card = document.createElement('div');
+            card.className = 'm-card';
+            card.innerHTML = icon;
+            card.onclick = () => {
+                if(flipped.length < 2 && !card.classList.contains('flipped')) {
+                    card.classList.add('flipped');
+                    flipped.push(card);
+                    if(flipped.length === 2) {
+                        if(flipped[0].innerHTML === flipped[1].innerHTML) {
+                            setTimeout(() => {
+                                document.getElementById('game-ui').style.display = 'none';
+                                document.getElementById('win-ui').style.display = 'block';
+                            }, 500);
+                        } else {
+                            setTimeout(() => {
+                                flipped.forEach(c => c.classList.remove('flipped'));
+                                flipped = [];
+                            }, 600);
+                        }
+                    }
+                }
+            };
+            document.getElementById('grid').appendChild(card);
+        });
+
+        // --- HEARTS LOGIC ---
+        function createHeart() {
+            const container = document.getElementById('heart-bg-container');
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            heart.innerHTML = '❤️';
+            
+            heart.style.left = Math.random() * 100 + 'vw';
+            const size = Math.random() * 20 + 10;
+            heart.style.fontSize = size + 'px';
+            
+            const duration = Math.random() * 2 + 3;
+            heart.style.animationDuration = duration + 's';
+            
+            container.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, duration * 1000);
+        }
+        setInterval(createHeart, 350);
+    </script>
+</body>
+</html>
